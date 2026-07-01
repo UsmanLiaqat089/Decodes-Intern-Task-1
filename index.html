@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taskline — Simple Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">✓</span>
+      <span class="brand-name">Taskline</span>
+    </div>
+    <nav class="main-nav">
+      <button class="nav-link active" data-filter="all">All</button>
+      <button class="nav-link" data-filter="pending">Pending</button>
+      <button class="nav-link" data-filter="done">Done</button>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <section class="add-task-section" aria-label="Add new task">
+      <form id="task-form" class="task-form">
+        <input
+          type="text"
+          id="task-title"
+          placeholder="What needs to be done?"
+          required
+          maxlength="120"
+        >
+        <select id="task-priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+        <button type="submit" class="btn-add">Add task</button>
+      </form>
+    </section>
+
+    <section class="task-list-section" aria-label="Task list">
+      <div class="list-meta">
+        <span id="task-count">0 tasks</span>
+      </div>
+      <ul id="task-list" class="task-list">
+        <!-- Tasks injected by script.js -->
+      </ul>
+      <p id="empty-state" class="empty-state">No tasks yet. Add your first one above.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Taskline · Project 1 — Responsive Frontend Interface</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

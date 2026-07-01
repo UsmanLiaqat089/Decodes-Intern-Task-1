@@ -1,0 +1,259 @@
+/* ---------- Design tokens ---------- */
+:root {
+  --color-bg: #F5F3EF;
+  --color-surface: #FFFFFF;
+  --color-text: #2B2A28;
+  --color-muted: #6F6A63;
+  --color-accent: #3D6B5C;
+  --color-accent-dark: #2A4B40;
+  --color-danger: #B14B3D;
+  --color-border: #E2DFD8;
+
+  --radius: 10px;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+
+  --font-display: "Segoe UI", "Inter", system-ui, sans-serif;
+  --font-body: "Segoe UI", "Roboto", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+/* ---------- Layout shell (CSS Grid) ---------- */
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+
+/* ---------- Header (Flexbox for nav row) ---------- */
+.site-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: white;
+  font-size: 0.9rem;
+}
+
+.main-nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-muted);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.nav-link.active {
+  background: var(--color-accent);
+  color: white;
+  border-color: var(--color-accent);
+}
+
+/* ---------- Main content ---------- */
+.main-content {
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Add-task form: stacked on mobile, row on wider screens */
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.task-form input,
+.task-form select,
+.task-form button {
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  font-size: 1rem;
+  font-family: var(--font-body);
+}
+
+.task-form input {
+  flex: 1;
+}
+
+.btn-add {
+  background: var(--color-accent);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+
+.btn-add:hover { background: var(--color-accent-dark); }
+
+/* ---------- Task list ---------- */
+.list-meta {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 0.75rem 0.9rem;
+}
+
+.task-item.done .task-title {
+  text-decoration: line-through;
+  color: var(--color-muted);
+}
+
+.task-checkbox {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.task-title {
+  flex: 1;
+  word-break: break-word;
+}
+
+.priority-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.priority-low    { background: #E4EFE8; color: #3D6B5C; }
+.priority-medium { background: #F5EBD8; color: #9A6A22; }
+.priority-high   { background: #F5E0DC; color: var(--color-danger); }
+
+.btn-delete {
+  background: none;
+  border: none;
+  color: var(--color-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 0.25rem;
+  flex-shrink: 0;
+}
+
+.btn-delete:hover { color: var(--color-danger); }
+
+.empty-state {
+  display: none;
+  text-align: center;
+  color: var(--color-muted);
+  padding: var(--space-3);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  text-align: center;
+  padding: var(--space-2);
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  border-top: 1px solid var(--color-border);
+}
+
+/* ---------- Tablet and up ---------- */
+@media (min-width: 768px) {
+  .site-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .main-nav {
+    width: auto;
+  }
+
+  .nav-link {
+    flex: none;
+    padding: 0.5rem 1.25rem;
+  }
+
+  .task-form {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .task-form select {
+    flex: none;
+    width: 130px;
+  }
+
+  .btn-add {
+    flex: none;
+    padding: 0.65rem 1.5rem;
+  }
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 1024px) {
+  .main-content {
+    max-width: 800px;
+  }
+
+  .brand-name {
+    font-size: clamp(1.1rem, 1vw + 1rem, 1.4rem);
+  }
+}
